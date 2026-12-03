@@ -113,7 +113,7 @@ metric = "Every claim traced to a retrieved chunk"
 
 [[capability]]
 name = "LLM apps & agents"
-tools = ["claude", "googlegemini", "ollama", "langchain", "langgraph", "text:RAG", "text:FAISS · pgvector", "text:Evals", "text:Prompt engineering"]
+tools = ["claude", "text:OpenAI", "googlegemini", "ollama", "huggingface", "langchain", "langgraph", "text:RAG", "text:Embeddings · FAISS · pgvector", "text:Structured outputs", "text:Model routing & failover", "text:Evals", "text:LLM tracing (Langfuse)", "text:Prompt engineering"]
 
 [[capability]]
 name = "Backend & APIs"
@@ -121,7 +121,7 @@ tools = ["python", "fastapi", "flask", "nodedotjs", "hono", "sqlalchemy", "opena
 
 [[capability]]
 name = "Data & storage"
-tools = ["postgresql", "mysql", "redis", "firebase", "drizzle", "neon", "supabase", "text:Redis/RQ jobs"]
+tools = ["postgresql", "mysql", "redis", "firebase", "drizzle", "neon", "supabase"]
 
 [[capability]]
 name = "Frontend & extensions"
@@ -129,7 +129,7 @@ tools = ["typescript", "javascript", "react", "nextdotjs", "tailwindcss", "vite"
 
 [[capability]]
 name = "ML & analytics"
-tools = ["tensorflow", "opencv", "pandas", "numpy", "jupyter", "text:Power BI · DAX"]
+tools = ["pytorch", "tensorflow", "opencv", "pandas", "numpy", "jupyter", "text:Power BI · DAX"]
 
 [[capability]]
 name = "Ship & operate"
