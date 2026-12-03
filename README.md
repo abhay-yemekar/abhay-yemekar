@@ -18,7 +18,7 @@ abhay.s.yemekar@gmail.com
 
 <h3>About</h3>
 
-Full-stack AI engineer in Pune. I build AI products end to end, from the model and the API to the interface people use, and I care most about making them trustworthy: grounded answers, evals in CI, and audit trails.
+Full-stack AI engineer. I build AI products end to end, from the model and the API to the interface people use, and I care most about making them trustworthy: grounded answers, evals in CI, and audit trails.
 
 - **Day job:** software engineer at [Translytics](https://translytics.io), building AI-powered features and backend services for a supply-chain planning platform.
 - **On the side:** [CandidLens](https://candidlens.vercel.app) v1.5 (open source, on npm), [yDirect](https://ydirect.tech) on the Chrome Web Store, [PyTurbo](https://pyturbo.pages.dev), a Turbo C++-style Python IDE in the browser, and [SearchScribe AI](https://searchscribe-ai.vercel.app) and [ForecastGPT](https://forecastgpt-financial-outlook-agent.onrender.com/), both live.
@@ -26,31 +26,25 @@ Full-stack AI engineer in Pune. I build AI products end to end, from the model a
 
 <h3>Shipped</h3>
 
-<a href="https://candidlens.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-candidlens-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-candidlens-light.svg"><img alt="CandidLens: open-source resume screening that shows its work. Every score quotes the resume line behind it, with a bias audit, blind review and a tamper-evident log." src="assets/card-candidlens-dark.svg" width="100%"></picture></a>
+<table>
+<tr>
+<td align="center" width="100%"><a href="https://candidlens.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-candidlens-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-candidlens-light.svg"><img alt="CandidLens: open-source resume screening that shows its work. Every score quotes the resume line behind it, with a bias audit, blind review and a tamper-evident log." src="assets/card-candidlens-dark.svg" width="100%"></picture></a><br><b>CandidLens</b>&nbsp; <a href="https://candidlens.vercel.app/demo">live demo</a> · <a href="https://candidlens.vercel.app/doctor">Resume Doctor</a> · <a href="https://github.com/abhay-yemekar/candidlens">code</a> · <a href="https://www.npmjs.com/package/candidlens">npm</a></td>
+</tr>
+</table>
 
-<p align="center">
-  <b>CandidLens</b>&nbsp; <a href="https://candidlens.vercel.app/demo">live demo</a> · <a href="https://candidlens.vercel.app/doctor">Resume Doctor</a> · <a href="https://github.com/abhay-yemekar/candidlens">code</a> · <a href="https://www.npmjs.com/package/candidlens">npm</a>
-</p>
+<table>
+<tr>
+<td align="center" width="50%"><a href="https://ydirect.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-ydirect-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-ydirect-light.svg"><img alt="yDirect: save prompts, replies and templates once, then press Alt+S to search and copy them from Chrome's side panel." src="assets/card-ydirect-dark.svg" width="100%"></picture></a><br><b>yDirect</b>&nbsp; <a href="https://ydirect.tech">website</a> · <a href="https://chromewebstore.google.com/detail/ehkahipeoahnbfbahlkedgdcjefejihg">install</a> · <a href="https://www.linkedin.com/company/ydirect/">LinkedIn</a></td>
+<td align="center" width="50%"><a href="https://pyturbo.pages.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pyturbo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-pyturbo-light.svg"><img alt="PyTurbo: code Python like it's 1992, in a Turbo C++ 3.0-style IDE that runs in your browser." src="assets/card-pyturbo-dark.svg" width="100%"></picture></a><br><b>PyTurbo</b>&nbsp; <a href="https://pyturbo.pages.dev">try it</a> · <a href="https://github.com/abhay-yemekar/pyturbo">code</a></td>
+</tr>
+</table>
 
-<p>
-  <a href="https://ydirect.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-ydirect-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-ydirect-light.svg"><img alt="yDirect: save prompts, replies and templates once, then press Alt+S to search and copy them from Chrome's side panel." src="assets/card-ydirect-dark.svg" width="49%"></picture></a>
-  <a href="https://pyturbo.pages.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pyturbo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-pyturbo-light.svg"><img alt="PyTurbo: code Python like it's 1992, in a Turbo C++ 3.0-style IDE that runs in your browser." src="assets/card-pyturbo-dark.svg" width="49%"></picture></a>
-</p>
-<p align="center">
-  <b>yDirect</b>&nbsp; <a href="https://ydirect.tech">website</a> · <a href="https://chromewebstore.google.com/detail/ehkahipeoahnbfbahlkedgdcjefejihg">install</a> · <a href="https://www.linkedin.com/company/ydirect/">LinkedIn</a>
-  &nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;
-  <b>PyTurbo</b>&nbsp; <a href="https://pyturbo.pages.dev">try it</a> · <a href="https://github.com/abhay-yemekar/pyturbo">code</a>
-</p>
-
-<p>
-  <a href="https://searchscribe-ai.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-searchscribe-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-searchscribe-light.svg"><img alt="SearchScribe AI: a topic in, a researched and structured draft out. Edit it, version it, export clean HTML." src="assets/card-searchscribe-dark.svg" width="49%"></picture></a>
-  <a href="https://forecastgpt-financial-outlook-agent.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-forecastgpt-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-forecastgpt-light.svg"><img alt="ForecastGPT: analyst-style quarterly outlooks for NSE companies, grounded in real filings and earnings calls." src="assets/card-forecastgpt-dark.svg" width="49%"></picture></a>
-</p>
-<p align="center">
-  <b>SearchScribe AI</b>&nbsp; <a href="https://searchscribe-ai.vercel.app">live</a> · <a href="https://github.com/abhay-yemekar/SearchScribe_AI_Studio">code</a>
-  &nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;
-  <b>ForecastGPT</b>&nbsp; <a href="https://forecastgpt-financial-outlook-agent.onrender.com/">live</a> · <a href="https://github.com/abhay-yemekar/forecastgpt-financial-outlook-agent">code</a>
-</p>
+<table>
+<tr>
+<td align="center" width="50%"><a href="https://searchscribe-ai.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-searchscribe-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-searchscribe-light.svg"><img alt="SearchScribe AI: a topic in, a researched and structured draft out. Edit it, version it, export clean HTML." src="assets/card-searchscribe-dark.svg" width="100%"></picture></a><br><b>SearchScribe AI</b>&nbsp; <a href="https://searchscribe-ai.vercel.app">live</a> · <a href="https://github.com/abhay-yemekar/SearchScribe_AI_Studio">code</a></td>
+<td align="center" width="50%"><a href="https://forecastgpt-financial-outlook-agent.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-forecastgpt-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-forecastgpt-light.svg"><img alt="ForecastGPT: analyst-style quarterly outlooks for NSE companies, grounded in real filings and earnings calls." src="assets/card-forecastgpt-dark.svg" width="100%"></picture></a><br><b>ForecastGPT</b>&nbsp; <a href="https://forecastgpt-financial-outlook-agent.onrender.com/">live</a> · <a href="https://github.com/abhay-yemekar/forecastgpt-financial-outlook-agent">code</a></td>
+</tr>
+</table>
 
 <details>
 <summary><b>More projects</b></summary>
