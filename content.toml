@@ -2,7 +2,7 @@
 # workflow re-renders assets/. Live numbers (contributions, versions, downloads,
 # health checks) come from data/stats.json, refreshed daily by scripts/fetch_data.py.
 # Logo slugs are Simple Icons slugs; after adding one run scripts/fetch_icons.py.
-# Strings may use {placeholders}: {npm:<package>}, {live}, {prs}.
+# Strings may use {placeholders}: {npm:<package>} or {npm:<a>+<b>} (summed), {live}, {prs}.
 
 [person]
 name = "Abhay Yemekar"
@@ -17,7 +17,7 @@ code_footer = "// {live} live products · {prs} PRs merged this year"
 [person.code]
 role = "full-stack AI engineer"
 based = "Pune, India"
-shipping = ["HireLens", "yDirect", "SearchScribe"]
+shipping = ["CandidLens", "yDirect", "PyTurbo"]
 stack = ["Python", "TypeScript", "LLMs", "RAG"]
 rule = "model output is untrusted"
 
@@ -34,36 +34,55 @@ label = "in/abhayyemekar"
 url = "https://www.linkedin.com/in/abhayyemekar/"
 
 [[link]]
-slug = "email"
-kind = "Email"
-label = "abhay.s.yemekar@gmail.com"
-url = "mailto:abhay.s.yemekar@gmail.com"
+slug = "resume"
+kind = "Resume"
+label = "View PDF"
+url = "https://drive.google.com/file/d/1xAAfj5NB-s0qdA2vgmgwuMLzXr7H8rVj/view?usp=drive_link"
 
 # ----------------------------------------------------------------- projects
+# layout = "wide" renders a full-width flagship card (one per profile).
 
 [[project]]
-slug = "hirelens"
-name = "HireLens"
+slug = "candidlens"
+name = "CandidLens"
+layout = "wide"
 kind = "Open source · Responsible AI"
-tagline = "Glass-box candidate ranking. Every score cites the exact evidence in the resume, with bias audits built in."
-shot = "assets/shots/hirelens.jpg"
+tagline = "Open-source resume screening that shows its work. Rank candidates against a rubric you control."
+facts = [
+  "Every score quotes the resume line behind it",
+  "Bias audit, blind review, tamper-evident log",
+  "Resume Doctor · CLI on npm · Docker self-host",
+]
+shot = "assets/shots/candidlens.jpg"
 logos = ["typescript", "nextdotjs", "hono", "postgresql", "docker"]
-repo = "hirelens"
-live = "https://hirelens-rosy.vercel.app"
+repo = "candidlens"
+live = "https://candidlens.vercel.app"
 version = "release"
-metric = "{npm:hirelens} npm downloads / 30d"
+metric = "{npm:candidlens+hirelens} npm downloads / 30d"
 
 [[project]]
 slug = "ydirect"
 name = "yDirect"
 kind = "Chrome extension · Productivity"
-tagline = "Save prompts, replies and snippets once. Search and copy them from Chrome's side panel."
+tagline = "Save prompts, replies and templates once. Press Alt+S, search, and copy from Chrome's side panel."
 shot = "assets/shots/ydirect.jpg"
 logos = ["googlechrome", "javascript", "firebase", "nodedotjs"]
 repo = "ydirect"
-live = "https://chromewebstore.google.com/detail/ehkahipeoahnbfbahlkedgdcjefejihg"
+live = "https://ydirect.tech"
 version = "release"
-metric = "Published on the Chrome Web Store"
+metric = "ydirect.tech · Chrome Web Store"
+
+[[project]]
+slug = "pyturbo"
+name = "PyTurbo"
+kind = "Open source · Developer tools"
+tagline = "Code Python like it's 1992: a Turbo C++ 3.0-style IDE in your browser, with no install and no server."
+shot = "assets/shots/pyturbo.jpg"
+logos = ["typescript", "python", "webassembly", "cloudflarepages"]
+repo = "pyturbo"
+live = "https://pyturbo.pages.dev"
+badge = "early preview"
+metric = "Python 3.14 via Pyodide"
 
 [[project]]
 slug = "searchscribe"
@@ -81,65 +100,40 @@ metric = "Sources kept in every version"
 slug = "forecastgpt"
 name = "ForecastGPT"
 kind = "AI agent · Finance"
-tagline = "Reads quarterly filings and earnings calls, then writes a grounded, confidence-scored outlook."
+tagline = "Analyst-style quarterly outlooks for NSE companies, grounded in real filings and earnings calls."
 shot = "assets/shots/forecastgpt.jpg"
-logos = ["python", "fastapi", "langchain", "ollama", "mysql"]
+logos = ["python", "fastapi", "googlegemini", "react", "ollama"]
 repo = "forecastgpt-financial-outlook-agent"
 live = "https://forecastgpt-financial-outlook-agent.onrender.com/"
+version = "release"
 metric = "Every claim traced to a retrieved chunk"
-
-[[project]]
-slug = "writeright"
-name = "WriteRight"
-kind = "Chrome extension · Writing"
-tagline = "Self-hosted grammar checks and AI rewrites, reviewed in the page before anything changes."
-flow = ["text in page", "LanguageTool grammar", "Gemini rewrite (optional)", "review: accept · reject · undo"]
-logos = ["googlechrome", "javascript", "nodedotjs", "googlegemini"]
-repo = "ycorrect"
-metric = "Zero runtime dependencies"
-
-[[project]]
-slug = "reflex"
-name = "REFLEX-AI"
-kind = "AI agent · Research"
-tagline = "A research agent that learns from its own mistakes and refuses to answer without a citation."
-flow = ["plan", "search", "extract", "validate", "answer or BLOCK"]
-logos = ["python", "githubactions"]
-repo = "reflex-ai"
-metric = "Six-type mistake taxonomy → policy updates"
 
 # ----------------------------------------------------------------- capabilities
 # tools: Simple Icons slugs, or "text:Label" for tools without a logo.
 
 [[capability]]
 name = "LLM apps & agents"
-proof = "HireLens · ForecastGPT · REFLEX-AI · SearchScribe AI"
 tools = ["claude", "googlegemini", "ollama", "langchain", "langgraph", "text:RAG", "text:FAISS · pgvector", "text:Evals", "text:Prompt engineering"]
 
 [[capability]]
 name = "Backend & APIs"
-proof = "SearchScribe AI · ForecastGPT · HireLens · day job"
 tools = ["python", "fastapi", "flask", "nodedotjs", "hono", "sqlalchemy", "openapiinitiative", "jsonwebtokens", "text:REST · SSE"]
 
 [[capability]]
 name = "Data & storage"
-proof = "HireLens · ForecastGPT · yDirect · day job"
-tools = ["postgresql", "mysql", "redis", "firebase", "drizzle", "neon", "text:Redis/RQ jobs"]
+tools = ["postgresql", "mysql", "redis", "firebase", "drizzle", "neon", "supabase", "text:Redis/RQ jobs"]
 
 [[capability]]
 name = "Frontend & extensions"
-proof = "HireLens · yDirect · WriteRight · abhayemekar.me"
-tools = ["typescript", "javascript", "react", "nextdotjs", "tailwindcss", "vite", "googlechrome", "text:Manifest V3"]
+tools = ["typescript", "javascript", "react", "nextdotjs", "tailwindcss", "vite", "googlechrome", "webassembly", "text:Manifest V3"]
 
 [[capability]]
 name = "ML & analytics"
-proof = "3-Factor Login · CricketStat Pro"
 tools = ["tensorflow", "opencv", "pandas", "numpy", "jupyter", "text:Power BI · DAX"]
 
 [[capability]]
 name = "Ship & operate"
-proof = "HireLens · SearchScribe AI · this profile"
-tools = ["docker", "githubactions", "vercel", "render", "sentry", "pytest", "npm", "git", "text:Playwright"]
+tools = ["docker", "githubactions", "vercel", "render", "cloudflarepages", "sentry", "pytest", "npm", "git", "text:Playwright"]
 
 # ----------------------------------------------------------------- path
 

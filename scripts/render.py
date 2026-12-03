@@ -148,7 +148,9 @@ def fill_placeholders(s: str) -> str:
     npm = STATS.get("npm", {})
     while (i := s.find("{npm:")) != -1:
         j = s.index("}", i)
-        s = s[:i] + fmt_int(npm.get(s[i + 5 : j], "—")) + s[j + 1 :]
+        counts = [npm.get(pkg) for pkg in s[i + 5 : j].split("+")]
+        total = sum(counts) if all(isinstance(c, int) for c in counts) else "—"
+        s = s[:i] + fmt_int(total) + s[j + 1 :]
     live = sum(1 for v in STATS.get("live", {}).values() if v.get("ok"))
     prs = STATS.get("activity", {}).get("merged_prs_year", "—")
     return s.replace("{live}", str(live)).replace("{prs}", fmt_int(prs))
@@ -387,7 +389,79 @@ def flow_art(svg: Svg, steps: list[str], W: int, H: int) -> None:
         y += ph + 26
 
 
+def status_pills(svg: Svg, p: dict, right: float, top: float) -> None:
+    """Version pill, then a LIVE pill only when today's health check passed."""
+    t = svg.t
+    rx = right
+    live = STATS.get("live", {}).get(p["slug"], {})
+    pill_bg = f'fill="{t["bg"]}" fill-opacity=".9"'
+    if live.get("ok"):
+        w = measure("LIVE", "mono-b", 13, 0.06) + 40
+        rx -= w
+        svg.add(
+            f'<rect x="{f(rx)}" y="{top}" width="{f(w)}" height="30" rx="15" {pill_bg} stroke="{t["ok"]}" stroke-opacity=".6"/>'
+            f'<circle cx="{f(rx + 16)}" cy="{top + 15}" r="4.5" fill="{t["ok"]}" class="pulse"/>'
+            + svg.text(rx + 27, top + 19.5, "LIVE", "mono-b", 13, t["ok"], tracking=0.06)
+        )
+        rx -= 8
+    version = project_version(p)
+    if version:
+        w = measure(version, "mono", 13) + 26
+        rx -= w
+        svg.add(
+            f'<rect x="{f(rx)}" y="{top}" width="{f(w)}" height="30" rx="15" {pill_bg} stroke="{t["strong"]}"/>'
+            + svg.text(rx + 13, top + 19.5, version, "mono", 13, t["fg"])
+        )
+
+
+def card_wide(p: dict, theme: dict) -> Svg:
+    """Full-width flagship card: text on the left, the product on the right."""
+    t = theme
+    W, H, IX, pad = 1200, 440, 600, 48
+    metric = fill_placeholders(p.get("metric", ""))
+    svg = Svg(W, H, theme, f"{p['name']}: {p['tagline']}", f"{p['kind']}. " + " ".join(p.get("facts", [])) + f" {metric}")
+    svg.defs.append(
+        f'<clipPath id="side"><path d="M{IX} .5H{W - 20.5}a20 20 0 0 1 20 20V{H - 20.5}a20 20 0 0 1-20 20H{IX}z"/></clipPath>'
+        f'<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["bg"]}" stop-opacity=".9"/>'
+        f'<stop offset=".18" stop-color="{t["bg"]}" stop-opacity="0"/></linearGradient>'
+    )
+    svg.css.append("@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}.pulse{animation:pulse 2.4s ease-in-out infinite}")
+    frame(svg, 20)
+    svg.add('<g clip-path="url(#side)">')
+    svg.add(f'<image href="{shot_uri(p["shot"])}" x="{IX}" y="0" width="{W - IX}" height="{H}" preserveAspectRatio="xMidYMid slice"/>')
+    svg.add(f'<rect x="{IX}" width="{W - IX}" height="{H}" fill="url(#edge)"/>')
+    svg.add("</g>")
+    status_pills(svg, p, W - 20, 20)
+
+    svg.add(svg.text(pad, 78, p["kind"].upper(), "mono-b", 15, t["subtle"], tracking=0.06))
+    svg.add(svg.text(pad - 2, 136, p["name"], "geist-x", 54, t["fg"], tracking=-0.03))
+    lines = wrap(p["tagline"], "geist", 21, IX - pad - 40)
+    if len(lines) > 3:
+        print(f"warn: {p['slug']} wide tagline wraps to {len(lines)} lines")
+    y = 180
+    for line in lines[:3]:
+        svg.add(svg.text(pad, y, line, "geist", 21, t["muted"]))
+        y += 30
+    y += 18
+    for fact in p.get("facts", []):
+        if measure(fact, "geist", 18) > IX - pad - 70:
+            print(f"warn: {p['slug']} fact too long: {fact}")
+        svg.add(svg.text(pad, y, "→", "mono-b", 17, t["accent_text"]))
+        svg.add(svg.text(pad + 26, y, fact, "geist", 18, t["fg"]))
+        y += 32
+    by = H - 44
+    x = pad
+    for slug in p["logos"]:
+        svg.add(svg.icon(slug, x, by - 12, 24, icon_color(slug, t)))
+        x += 38
+    if metric:
+        svg.add(svg.text(IX - 40, by + 6, metric, "mono", 14, t["subtle"], anchor="end"))
+    return svg
+
+
 def card(p: dict, theme: dict) -> Svg:
+    if p.get("layout") == "wide":
+        return card_wide(p, theme)
     t = theme
     W, H, IH, pad = 560, 420, 236, 28
     metric = fill_placeholders(p.get("metric", ""))
@@ -408,27 +482,7 @@ def card(p: dict, theme: dict) -> Svg:
     svg.add("</g>")
     svg.add(f'<path d="M.5 {IH}.5h{W - 1}" stroke="{t["border"]}"/>')
 
-    # pills over the image: version, then live status (only when today's check passed)
-    rx = W - 16
-    live = STATS.get("live", {}).get(p["slug"], {})
-    pill_bg = f'fill="{t["bg"]}" fill-opacity=".9"'
-    if live.get("ok"):
-        w = measure("LIVE", "mono-b", 13, 0.06) + 40
-        rx -= w
-        svg.add(
-            f'<rect x="{f(rx)}" y="16" width="{f(w)}" height="30" rx="15" {pill_bg} stroke="{t["ok"]}" stroke-opacity=".6"/>'
-            f'<circle cx="{f(rx + 16)}" cy="31" r="4.5" fill="{t["ok"]}" class="pulse"/>'
-            + svg.text(rx + 27, 35.5, "LIVE", "mono-b", 13, t["ok"], tracking=0.06)
-        )
-        rx -= 8
-    version = project_version(p)
-    if version:
-        w = measure(version, "mono", 13) + 26
-        rx -= w
-        svg.add(
-            f'<rect x="{f(rx)}" y="16" width="{f(w)}" height="30" rx="15" {pill_bg} stroke="{t["strong"]}"/>'
-            + svg.text(rx + 13, 35.5, version, "mono", 13, t["fg"])
-        )
+    status_pills(svg, p, W - 16, 16)
 
     svg.add(svg.text(pad, IH + 38, p["kind"].upper(), "mono-b", 13, t["subtle"], tracking=0.06))
     svg.add(svg.text(pad - 1, IH + 76, p["name"], "geist-x", 32, t["fg"], tracking=-0.02))
@@ -457,7 +511,7 @@ def card(p: dict, theme: dict) -> Svg:
 def capabilities(theme: dict) -> Svg:
     t = theme
     caps = CONTENT["capability"]
-    left_w, x1, pill_h, gap_x, gap_y, pad_y = 330, 1160, 42, 10, 10, 26
+    left_w, x1, pill_h, gap_x, gap_y, pad_y = 270, 1160, 42, 10, 10, 24
     x0 = 40 + left_w
     layout = []
     for cap in caps:
@@ -471,16 +525,13 @@ def capabilities(theme: dict) -> Svg:
                 x = x0
             rows[-1].append((tool, w))
             x += w + gap_x
-        proof = wrap(cap["proof"], "mono", 13.5, left_w - 40)
         tools_h = len(rows) * pill_h + (len(rows) - 1) * gap_y
-        text_h = 30 + 22 * len(proof)
-        layout.append((cap, rows, proof, max(tools_h, text_h) + 2 * pad_y))
+        layout.append((cap, rows, tools_h + 2 * pad_y))
     H = 16 + sum(b for *_, b in layout) + 16
     svg = Svg(
         1200, int(H), theme, "Capabilities",
         "; ".join(
             f"{c['name']}: " + ", ".join(x[5:] if x.startswith("text:") else tool_name(x) for x in c["tools"])
-            + f" (proof: {c['proof']})"
             for c in caps
         ),
     )
@@ -488,13 +539,11 @@ def capabilities(theme: dict) -> Svg:
     svg.css.append(UP)
     y = 16
     k = 0
-    for ri, (cap, rows, proof, block) in enumerate(layout):
+    for ri, (cap, rows, block) in enumerate(layout):
         if ri:
             svg.add(f'<path d="M40 {y}.5H1160" stroke="{t["border"]}"/>')
         ty = y + pad_y
-        svg.add(svg.text(40, ty + 22, cap["name"], "geist-s", 21, t["fg"]))
-        for i, line in enumerate(proof):
-            svg.add(svg.text(40, ty + 50 + i * 22, ("proof → " if i == 0 else "") + line, "mono", 13.5, t["muted"]))
+        svg.add(svg.text(40, ty + 28, cap["name"], "geist-s", 21, t["fg"]))
         cy = ty
         for row in rows:
             x = x0
@@ -557,8 +606,7 @@ def signal(theme: dict) -> Svg:
     bw = pitch * 0.62
     peak = max([w for _, w in weeks] or [1]) or 1
     svg.add(f'<path d="M{bx0} {by1}.5H{bx1}" stroke="{t["border"]}"/>')
-    peak_i = max(range(len(weeks)), key=lambda i: weeks[i][1]) if weeks else 0
-    last_month = None
+    last_month, last_label_x = None, -1e9
     for i, (start, total) in enumerate(weeks):
         x = bx0 + i * pitch + (pitch - bw) / 2
         h = max(3, (by1 - by0) * (total / peak) ** 0.75) if total else 3
@@ -568,13 +616,11 @@ def signal(theme: dict) -> Svg:
             f'fill="{fill}" style="animation-delay:{0.5 + i * 0.018:.3f}s"/>'
         )
         month = start[:7]
-        if month != last_month and (i == 0 or int(start[8:]) <= 7):
+        if month != last_month and (i == 0 or int(start[8:]) <= 7) and x - last_label_x > 46:
             svg.add(svg.text(x, by1 + 28, dt.date.fromisoformat(start).strftime("%b").upper(), "mono", 13, t["subtle"], tracking=0.04))
-            last_month = month
+            last_month, last_label_x = month, x
     if weeks:
-        px = bx0 + peak_i * pitch + pitch / 2
-        anchor = "end" if px > 1000 else "start"
-        svg.add(svg.text(px + (-10 if anchor == "end" else 10), by0 + 14, f"busiest week · {peak}", "mono", 14, t["subtle"], anchor=anchor))
+        svg.add(svg.text(bx1, by0 - 14, f"busiest week · {peak}", "mono", 14, t["subtle"], anchor="end"))
     langs = r.get("languages", [])
     total = sum(x["bytes"] for x in langs) or 1
     top = [x for x in langs if x["bytes"] / total >= 0.05][:4]

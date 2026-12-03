@@ -171,9 +171,9 @@ def fetch_npm() -> dict:
         for fact in [v for v in project.values() if isinstance(v, str)]:
             start = 0
             while (i := fact.find("{npm:", start)) != -1:
-                pkg = fact[i + 5 : fact.index("}", i)]
-                _, raw = http(f"https://api.npmjs.org/downloads/point/last-month/{pkg}")
-                out[pkg] = json.loads(raw)["downloads"]
+                for pkg in fact[i + 5 : fact.index("}", i)].split("+"):
+                    _, raw = http(f"https://api.npmjs.org/downloads/point/last-month/{pkg}")
+                    out[pkg] = json.loads(raw)["downloads"]
                 start = i + 1
     return out
 
