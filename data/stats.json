@@ -1480,12 +1480,16 @@
    {
     "date": "2026-12-25",
     "count": 0
+   },
+   {
+    "date": "2026-12-26",
+    "count": 0
    }
   ],
   "contributions": 1084,
   "active_days": 89,
   "longest_streak": 13,
-  "current_streak": 3,
+  "current_streak": 0,
   "merged_prs_year": 283,
   "merged_prs_all": 283
  },
@@ -1599,35 +1603,35 @@
   }
  },
  "npm": {
-  "candidlens": 519,
-  "hirelens": 123
+  "candidlens": 520,
+  "hirelens": 124
  },
  "live": {
   "candidlens": {
    "ok": true,
    "status": 200,
-   "ms": 341
+   "ms": 224
   },
   "ydirect": {
    "ok": true,
    "status": 200,
-   "ms": 171
+   "ms": 130
   },
   "pyturbo": {
    "ok": true,
    "status": 200,
-   "ms": 590
+   "ms": 75
   },
   "searchscribe": {
    "ok": true,
    "status": 200,
-   "ms": 159
+   "ms": 217
   },
   "forecastgpt": {
    "ok": false,
    "status": 429,
-   "ms": 39
+   "ms": 25
   }
  },
- "generated_at": "2026-12-25T07:45:12+00:00"
+ "generated_at": "2026-12-26T07:23:32+00:00"
 }
